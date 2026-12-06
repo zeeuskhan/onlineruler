@@ -9,22 +9,53 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="RuleScale" />
     <meta name="google-site-verification" content="ItLByOSQAwzJ0a_YDS2lb1-6swGae5hQRnJUr4TuShg" />
+    <meta name="msvalidate.01" content="ED790864AAD451E0AC74A851ECEC3CBB" />
     
     <script>
-      // Suppress cross-origin Script errors and third-party script loading issues
-      // to prevent sandboxing or ad-blocker restrictions from causing error banners.
+      // 1. Ensure window.fetch is writable and configurable with a setter.
+      // This prevents third-party scripts or Chrome extensions (e.g. frame_ant.js)
+      // from throwing: "TypeError: Cannot set property fetch of #<Window> which has only a getter"
+      (function() {
+        try {
+          var originalFetch = window.fetch ? window.fetch.bind(window) : undefined;
+          var activeFetch = originalFetch;
+          Object.defineProperty(window, 'fetch', {
+            configurable: true,
+            enumerable: true,
+            get: function() {
+              return activeFetch || originalFetch;
+            },
+            set: function(fn) {
+              activeFetch = fn;
+            }
+          });
+        } catch (_) {}
+      })();
+
+      // 2. Suppress cross-origin Script errors and third-party / extension script loading issues
+      // to prevent sandboxing or browser extension conflicts from causing error banners.
       (function() {
         var isScriptError = function(msg, src, err) {
           if (!msg && !src && !err) return true;
           var text = (msg || '') + ' ' + (src || '') + ' ' + (err && err.stack ? err.stack : '');
           text = text.toLowerCase();
-          return text.indexOf('script error') !== -1 || text.indexOf('endedstrung') !== -1 || text.indexOf('invoke.js') !== -1;
+          return (
+            text.indexOf('script error') !== -1 ||
+            text.indexOf('endedstrung') !== -1 ||
+            text.indexOf('invoke.js') !== -1 ||
+            text.indexOf('chrome-extension://') !== -1 ||
+            text.indexOf('moz-extension://') !== -1 ||
+            text.indexOf('safari-extension://') !== -1 ||
+            text.indexOf('frame_ant') !== -1 ||
+            text.indexOf('cannot set property fetch') !== -1 ||
+            text.indexOf('only a getter') !== -1
+          );
         };
 
         var originalOnError = window.onerror;
         window.onerror = function(message, source, lineno, colno, error) {
           if (isScriptError(message, source, error)) {
-            console.warn('Suppressed external script error:', message);
+            console.warn('Suppressed external/extension script error:', message);
             return true;
           }
           if (originalOnError) {
