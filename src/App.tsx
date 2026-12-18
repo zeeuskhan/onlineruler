@@ -188,14 +188,20 @@ export default function App() {
       const ogUrl = document.querySelector('meta[property="og:url"]');
       if (ogUrl) ogUrl.setAttribute('content', canonicalHref);
 
-      // Inject / Update Rich Structured Data JSON-LD
-      let jsonLdScript = document.getElementById('dynamic-jsonld');
+      // Keep exactly one JSON-LD script per page. The prerendered HTML already
+      // contains the route schema; reuse it instead of injecting a duplicate graph.
+      const jsonLdScripts = Array.from(
+        document.querySelectorAll<HTMLScriptElement>('script[type="application/ld+json"]')
+      );
+      let jsonLdScript = jsonLdScripts.shift() || null;
+      jsonLdScripts.forEach((script) => script.remove());
+
       if (!jsonLdScript) {
         jsonLdScript = document.createElement('script');
-        jsonLdScript.id = 'dynamic-jsonld';
-        jsonLdScript.setAttribute('type', 'application/ld+json');
+        jsonLdScript.type = 'application/ld+json';
         document.head.appendChild(jsonLdScript);
       }
+      jsonLdScript.id = 'dynamic-jsonld';
 
       const structuredData: any = {
         '@context': 'https://schema.org',
@@ -258,11 +264,6 @@ export default function App() {
               'Online camera ruler for physical object measurement',
               'Zero download, privacy-first client-side calculation',
             ],
-            'author': {
-              '@type': 'Person',
-              'name': E_E_A_T_AUTHOR.name,
-              'jobTitle': E_E_A_T_AUTHOR.role,
-            },
           },
           ...(!trustConfig
             ? [
