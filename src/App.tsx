@@ -658,7 +658,7 @@ export default function App() {
                 initialUnit={pageConfig ? pageConfig.defaultUnit : 'cm'}
                 initialMode={pageConfig ? pageConfig.defaultMode : 'dual'}
                 pageTitle={pageConfig ? pageConfig.h1 : 'Online Ruler — Accurate Actual Size Screen Measure Tool'}
-                pageSubtitle={pageConfig ? pageConfig.summary : 'Calibrated 100% true-to-scale physical screen ruler in inches, centimeters, and millimeters.'}
+                pageSubtitle={pageConfig ? pageConfig.summary : 'Calibrated calibrated scale physical screen ruler in inches, centimeters, and millimeters.'}
               />
             )}
           </section>
