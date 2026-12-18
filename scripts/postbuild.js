@@ -34,7 +34,7 @@ console.log('✓ Created dist/404.html fallback');
 const routes = [
   {
     path: '/online-ruler-inches',
-    title: 'Online Ruler Inches — Free Screen Ruler with Fractional Inch Marks',
+    title: 'Online Ruler in Inches – Free Screen Ruler with Fractional Marks',
     desc: 'Use a free online ruler in inches with fractional markings. Calibrate your display before measuring physical objects on a phone, laptop or monitor.',
     h1: 'Online Ruler in Inches — Actual Size Imperial Screen Ruler',
     keyword: 'Online Ruler Inches',
@@ -45,7 +45,7 @@ const routes = [
       },
       {
         q: 'How accurate is 1 inch on my computer screen?',
-        a: 'Once calibrated using a credit card or coin, 1 inch on screen matches an exact physical inch (25.4 mm) on a certified metal workshop ruler.'
+        a: 'After calibration, compare the on-screen inch marks with a physical ruler to verify the scale. Results depend on the quality of the reference and calibration.'
       },
       {
         q: 'Can I switch from inches to centimeters without losing my measurement?',
@@ -55,14 +55,14 @@ const routes = [
   },
   {
     path: '/online-ruler-cm',
-    title: 'Online Ruler CM — Free Centimeter Ruler Online with MM Scale',
+    title: 'Online Ruler in CM – Free Centimeter & Millimeter Screen Ruler',
     desc: 'Use an online ruler in cm with millimeter marks. Calibrate your phone, laptop or monitor and measure everyday lengths with a free centimeter screen ruler.',
     h1: 'Online Ruler in Centimeters (CM) — Free Screen Ruler & MM Scale',
     keyword: 'Online Ruler CM',
     faqs: [
       {
         q: 'How many millimeters are in 1 centimeter?',
-        a: 'There are exactly 10 millimeters in 1 centimeter. Each centimeter on our ruler is subdivided into 10 precise 1mm ticks with a 5mm mid-tick.'
+        a: 'There are exactly 10 millimeters in 1 centimeter. Each centimeter is divided into ten millimeter intervals.'
       },
       {
         q: 'How do I measure in centimeters on my phone or laptop?',
@@ -70,20 +70,20 @@ const routes = [
       },
       {
         q: 'Is this centimeter scale accurate without calibration?',
-        a: 'Uncalibrated screens default to standard 96 DPI, which can deviate 5% to 15% on high-density displays. Quick card calibration ensures 100% true physical millimeters and centimeters.'
+        a: 'Uncalibrated displays may not show physical centimeters at the correct size. Match the on-screen guide to a known card, then verify the scale with a ruler.'
       }
     ]
   },
   {
     path: '/online-ruler-mm',
-    title: 'Online Ruler MM — Free Millimeter Ruler Online and on Screen',
-    desc: 'Measure small objects with sub-millimeter precision. Online ruler in mm calibrated to actual size. Interactive caliper markers for exact gaps.',
+    title: 'Online Ruler in MM – Free Millimeter Screen Ruler',
+    desc: 'Use an online ruler in millimeters with screen calibration and movable measurement markers for everyday size checks.',
     h1: 'Online Ruler in Millimeters (MM) — High-Precision Screen Ruler',
     keyword: 'Online Ruler MM',
     faqs: [
       {
         q: 'Can this online ruler measure down to single millimeters?',
-        a: 'Yes, every millimeter is individually etched with sub-pixel alignment once your screen DPI is calibrated against a credit card or coin.'
+        a: 'The ruler displays millimeter divisions. Calibration helps match their physical size to your display, but it does not make the tool a certified precision instrument.'
       },
       {
         q: 'What small objects can I measure with a millimeter screen ruler?',
@@ -93,7 +93,7 @@ const routes = [
   },
   {
     path: '/actual-size-ruler',
-    title: 'Actual Size Ruler — Calibrated Screen Ruler in CM, MM & Inches',
+    title: 'Actual Size Ruler – Calibrate a Screen Ruler in CM, MM & Inches',
     desc: 'True actual size ruler on screen. Calibrate with any credit card or coin for improved scale matching after calibration in cm, mm, and inches. Free & fast.',
     h1: 'Actual Size Ruler on Screen — Calibrated 1:1 Physical Scale',
     keyword: 'Actual Size Ruler',
@@ -110,8 +110,8 @@ const routes = [
   },
   {
     path: '/real-online-ruler',
-    title: 'Real Online Ruler — 100% Actual Size Screen Ruler (Calibrated)',
-    desc: 'Real online ruler calibrated to 100% actual physical size on any screen. Measure real objects in cm, mm & inches with card calibration. Free & instant.',
+    title: 'Real Online Ruler – Free Calibrated Screen Ruler',
+    desc: 'Use this free real online ruler to measure in cm, mm and inches. Calibrate the display with a physical reference before checking object sizes.',
     h1: 'Real Online Ruler — Calibrated 1:1 Actual Size Screen Measure',
     keyword: 'Real Online Ruler',
     faqs: [
@@ -121,7 +121,7 @@ const routes = [
       },
       {
         q: 'How do I make an online ruler show real actual size?',
-        a: 'Simply align any standard debit or credit card (exactly 85.60 mm wide according to ISO/IEC 7810) with the on-screen card guide to lock in your display\'s exact DPI.'
+        a: 'Align a standard ID-1 bank card (85.60 mm wide) with the on-screen guide to adjust the display scale. Verify the result with a physical ruler before relying on it.'
       },
       {
         q: 'How does a real online ruler compare to a physical plastic ruler?',
