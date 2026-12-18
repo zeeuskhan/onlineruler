@@ -106,7 +106,9 @@ export function getFullPageFaqs(config?: PageSeoConfig): FaqItem[] {
     ef => !existingQuestions.has(ef.question.toLowerCase().trim())
   );
 
-  return [...baseFaqs, ...extraFaqs];
+  const intentFaqs = config ? (SEARCH_INTENT_FAQS[config.slug] || []) : [];
+  const seen = new Set([...baseFaqs, ...extraFaqs].map(f => f.question.toLowerCase().trim()));
+  return [...baseFaqs, ...extraFaqs, ...intentFaqs.filter(f => !seen.has(f.question.toLowerCase().trim()))];
 }
 
 export const E_E_A_T_AUTHOR = {
@@ -116,6 +118,97 @@ export const E_E_A_T_AUTHOR = {
   experience: 'Specialist in high-precision browser display calibration, CSS viewport coordinate matrices, and hardware-accelerated SVG measuring instruments.',
   updatedDate: 'October 21, 2026',
   accuracyDisclaimer: 'Accuracy Disclaimer: RuleScale provides 1:1 true-scale measurements when calibrated against a standard ISO/IEC 7810 ID-1 card (85.60 mm) or verified coinage. Uncalibrated screens default to 96 CSS DPI and may vary ±5-12% depending on manufacturer sub-pixel layouts. Do not use for certified aerospace, medical, or legal surveyor standards.'
+};
+
+
+export const SEARCH_INTENT_SECTIONS: Record<string, { heading: string; body: string[] }[]> = {
+  '/': [{ heading: 'Free Online Ruler, Screen Ruler and Internet Ruler', body: [
+    'Use RuleScale as an online ruler, ruler online, on-screen ruler or internet ruler directly in your browser. Choose centimeters, millimeters or inches, then calibrate the display with a physical reference before relying on the on-screen size.',
+    'A screen ruler is useful for checking small objects, stationery, craft materials and digital layouts. The same browser tool can act as a virtual ruler or digital ruler; select the unit that matches the measurement you need.',
+    'Searches such as online scale, ruler on screen, onscreen ruler and screen measurement describe closely related needs. This page is the main starting point; use the dedicated centimeter, millimeter and inch pages for unit-specific instructions.'
+  ] }],
+  '/online-ruler-cm': [{ heading: 'Centimeter Ruler Online: CM Scale, 7 cm and 30 cm References', body: [
+    'This centimeter ruler online is for searches such as online ruler cm, ruler cm, cm ruler, online cm scale, online ruler in cm and centimeter ruler. Select CM mode to read whole centimeters and smaller millimeter divisions.',
+    'For a quick size reference, 7 cm equals 70 mm and 30 cm equals 300 mm. The 1 cm, 5 cm, 7 cm, 10 cm, 15 cm and 30 cm labels describe physical lengths; the screen illustration only represents those lengths at the scale currently set on your device.',
+    'To use a ruler cm on phone, open this page in a mobile browser and calibrate the display first. A ruler cm on screen is not automatically life-size: browser zoom, display scaling and device pixel density can affect the apparent size.'
+  ] }],
+  '/online-ruler-inches': [{ heading: 'Inch Ruler Online: Screen Inches and 12-Inch Measurements', body: [
+    'Use this online ruler in inches for searches such as inch ruler, ruler inches online, online scale inch, on-screen inch ruler and 12 inch ruler online. The imperial scale is divided into common fractions.',
+    'One inch is exactly 2.54 cm or 25.4 mm, and 12 inches equal one foot (30.48 cm). A 12-inch ruler may not fit across a phone display; use a larger screen or measure in sections.',
+    'For actual-size ruler inches, calibrate the display with a known physical reference and keep browser zoom unchanged while measuring. This is a convenience tool, not a certified measuring instrument.'
+  ] }],
+  '/online-ruler-mm': [{ heading: 'Online Millimeter Ruler and MM Scale on Screen', body: [
+    'This online ruler mm page covers mm ruler online, millimeter ruler online, online millimetre ruler, mm ruler on screen, virtual millimeter ruler and online ruler with mm. Choose MM mode to read one-millimeter increments.',
+    'Ten millimeters equal one centimeter. For small items such as screws, watch straps, SIM cards or craft components, calibrate before measuring and avoid changing browser zoom afterwards.',
+    'A millimeter ruler on screen depends on display calibration. Check a known physical reference before using the measurement for a purchase, repair or technical task.'
+  ] }],
+  '/actual-size-ruler': [{ heading: 'Actual Size Ruler, Real Size Ruler and To-Scale Measurements', body: [
+    'Searches for actual size ruler, real size ruler, ruler actual size, actual ruler, ruler to scale, to scale ruler and true to size ruler generally mean that a physical length should be represented on a display. RuleScale lets you adjust the browser scale against a known reference.',
+    'Calibrate before comparing an object with the screen. Without calibration, a 1 cm or 1 inch mark may appear larger or smaller because screens have different pixel densities and operating-system scaling.',
+    'For a useful check, compare a known physical reference after calibration and avoid changing display zoom. Results are estimates for everyday use, not certified measurements.'
+  ] }],
+  '/screen-ruler': [{ heading: 'On-Screen Ruler for Screen Measurement and Digital Layouts', body: [
+    'A screen ruler or on screen ruler can help compare physical objects with display markings and inspect digital layouts. RuleScale also supports pixel mode for screen measurement tasks involving interface elements, images and design spacing.',
+    'Related searches include ruler on screen, onscreen ruler, computer ruler, ruler in browser and ruler on computer screen. Use physical-unit mode for objects and pixel mode for digital dimensions.',
+    'A browser ruler works within the page or its available full-screen view. Physical-size readings require display calibration; pixel readings refer to digital dimensions.'
+  ] }],
+  '/virtual-ruler': [{ heading: 'Virtual Ruler, Real Online Ruler and Digital Measuring Scale', body: [
+    'A virtual ruler is a browser-based alternative when a physical ruler is not nearby. It can also be described as a real online ruler, online scale ruler, virtual scale or measuring scale online. Select cm, mm or inches based on your task.',
+    'Searches such as realistic ruler, real ruler and life size ruler often indicate that a user expects physical dimensions on screen. Calibration is essential: an uncalibrated display should be treated as an estimate.'
+  ] }],
+  '/digital-ruler': [{ heading: 'Digital Ruler with Numeric CM, MM, Inch and Pixel Readouts', body: [
+    'A digital ruler combines visible scale markings with numeric measurement readouts. RuleScale uses movable markers to calculate the distance between two points and show the result in millimeters, centimeters, inches and pixels.',
+    'This page is relevant to digital ruler scale, digital rulers, accurate ruler online and measuring ruler online searches. For physical dimensions, calibrate the display and verify against a known reference.'
+  ] }],
+  '/ruler-for-phone': [{ heading: 'Phone Ruler: Online Ruler on Phone Screen', body: [
+    'Use this phone ruler in a mobile browser for searches such as ruler on phone, phone ruler, cell phone ruler, ruler cm on phone and actual size ruler on phone screen. Rotate the device if you need more horizontal room.',
+    'A phone ruler is not automatically life-size. Calibrate on the same device, keep browser zoom stable and check against a known physical reference. A 30 cm length may not fit on a phone display.'
+  ] }],
+  '/ruler-for-laptop': [{ heading: 'Computer Ruler for Laptop, Monitor and Desktop Screens', body: [
+    'This computer ruler is intended for laptop, desktop and monitor users looking for a ruler in browser or ruler on computer screen. Use physical-unit scale for objects and pixel mode for digital layouts.',
+    'Screen size alone does not determine physical scale. Pixel density, operating-system scaling and browser zoom all matter, so calibrate on the display where you plan to measure.'
+  ] }],
+  '/camera-ruler': [{ heading: 'Online Ruler Camera and Live Measurement: Important Limits', body: [
+    'Searches for online ruler camera and live measurement online refer to measuring through a phone camera or webcam. A camera view can help inspect an object, but screen calibration does not calibrate camera perspective or object distance.',
+    'Reliable camera-based measurement requires camera geometry and a known reference in the same plane. Do not treat a screen ruler overlay as a verified camera measurement.'
+  ] }]
+};
+
+export function getPageContentSections(config?: PageSeoConfig) {
+  if (!config) return [];
+  return [...config.contentSections, ...(SEARCH_INTENT_SECTIONS[config.slug] || [])];
+}
+
+export const SEARCH_INTENT_FAQS: Record<string, FaqItem[]> = {
+  '/': [
+    { question: 'Can I use RuleScale as an online ruler without downloading an app?', answer: 'Yes. Open the website in a modern browser and choose the required unit. No app installation is needed.' },
+    { question: 'What is the difference between an online ruler and a screen ruler?', answer: 'They usually describe the same browser-based measuring tool. A screen ruler can refer to physical-unit markings or pixel measurements of digital content.' }
+  ],
+  '/online-ruler-cm': [
+    { question: 'Can I use this as a 7 cm ruler or 30 cm ruler online?', answer: 'Choose centimeter mode and use the numbered scale. A 30 cm length may exceed the visible area on some phones; use a larger display or measure in sections.' },
+    { question: 'Does a ruler in cm on a phone show actual size?', answer: 'Only after calibrating that phone display and keeping browser zoom stable. Verify the scale against a known physical reference.' }
+  ],
+  '/online-ruler-inches': [
+    { question: 'Can I use an online ruler for 12 inches?', answer: 'Yes, if the calibrated display has enough visible width. Otherwise use a larger screen or measure the length in sections.' }
+  ],
+  '/online-ruler-mm': [
+    { question: 'Is an online millimeter ruler suitable for tiny parts?', answer: 'It can help with everyday estimates after display calibration. Verify important dimensions with a physical measuring instrument.' }
+  ],
+  '/actual-size-ruler': [
+    { question: 'Does an actual size ruler work before calibration?', answer: 'Not reliably. Screen density, browser zoom and operating-system scaling vary, so calibrate against a known physical reference first.' }
+  ],
+  '/screen-ruler': [
+    { question: 'Can a screen ruler measure pixels as well as centimeters?', answer: 'Yes. Use pixel mode for digital layouts and physical-unit modes for objects, with display calibration for on-screen physical scale.' }
+  ],
+  '/ruler-for-phone': [
+    { question: 'Can I use my phone as a centimeter ruler?', answer: 'Yes. Open the ruler in your mobile browser, select centimeters and calibrate the display before comparing physical lengths.' }
+  ],
+  '/ruler-for-laptop': [
+    { question: 'Why does a ruler look different on two laptop screens?', answer: 'Displays have different pixel densities and scaling settings. Calibrate each screen separately and avoid changing browser zoom afterwards.' }
+  ],
+  '/camera-ruler': [
+    { question: 'Does screen calibration make camera measurements accurate?', answer: 'No. Screen calibration adjusts the displayed ruler scale; camera measurements also depend on perspective, distance and a reference in the object plane.' }
+  ]
 };
 
 export const PAGES_SEO_REGISTRY: Record<string, PageSeoConfig> = {
