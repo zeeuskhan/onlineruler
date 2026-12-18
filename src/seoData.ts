@@ -29,7 +29,7 @@ export interface PageSeoConfig {
 export const DEFAULT_TOOL_FAQS: FaqItem[] = [
   {
     question: 'How does an online ruler measure actual size on my screen?',
-    answer: 'A standard computer monitor or smartphone display consists of pixels per inch (PPI). Because screen resolutions and physical sizes vary across devices, an uncalibrated digital scale might show 1 inch smaller or larger than reality. RuleScale solves this by letting you calibrate with a standard bank card (85.60 mm) or coin. Once calibrated, our virtual ruler produces 100% true-to-scale physical millimeter, centimeter, and inch measurements on your glass display.'
+    answer: 'A standard computer monitor or smartphone display consists of pixels per inch (PPI). Because screen resolutions and physical sizes vary across devices, an uncalibrated digital scale might show 1 inch smaller or larger than reality. RuleScale solves this by letting you calibrate with a standard bank card (85.60 mm) or coin. Once calibrated, our virtual ruler produces calibrated scale physical millimeter, centimeter, and inch measurements on your glass display.'
   },
   {
     question: 'What is a screen measure tool and how do I use it?',
@@ -63,8 +63,8 @@ export const EXTENDED_FEATURE_FAQS: FaqItem[] = [
     answer: 'Yes. Any glass screen can function as a high-precision physical measuring scale. RuleScale uses calibrated pixels-per-inch (PPI) rendering so on-screen markings match real-world physical centimeters, millimeters, and inches. You can lay small items directly on the glass surface or align items with the edge markings.'
   },
   {
-    question: 'Is there a virtual ruler that is 100% accurate?',
-    answer: 'A web ruler is only accurate if it accounts for your display\'s unique physical pixel density. While uncalibrated tools guess standard 96 DPI (often causing 10% to 30% error on modern displays), RuleScale provides interactive credit card and coin calibration to help match the physical scale true-to-scale physical dimensions.'
+    question: 'Is there a virtual ruler that is accurate when properly calibrated?',
+    answer: 'A web ruler is only accurate if it accounts for your display\'s unique physical pixel density. While uncalibrated tools guess standard 96 DPI (which can differ from the physical pixel density of a display), RuleScale provides interactive credit card and coin calibration to help match the physical scale true-to-scale physical dimensions.'
   },
   {
     question: 'How do I show 1 cm or 1 inch actual size on my screen?',
@@ -137,7 +137,7 @@ export const PAGES_SEO_REGISTRY: Record<string, PageSeoConfig> = {
     defaultUnit: 'cm',
     defaultMode: 'dual',
     toolType: 'ruler',
-    summary: 'RuleScale is a free online ruler and real online ruler that displays 100% true-to-scale physical measurements on your screen in centimeters, millimeters, and inches.',
+    summary: 'RuleScale is a free online ruler and real online ruler that displays calibrated scale physical measurements on your screen in centimeters, millimeters, and inches.',
     contentSections: [
       {
         heading: 'How to Calibrate Your Online Ruler for 100% Actual Size',
@@ -264,7 +264,7 @@ export const PAGES_SEO_REGISTRY: Record<string, PageSeoConfig> = {
     metaVariants: [
       'Measure physical items in centimeters (cm) and millimeters (mm) with our calibrated online ruler. 100% actual size, free, with zero downloads.',
       'Actual size online ruler in cm. Calibrate against a debit card or euro coin for 1mm precision on any laptop, monitor, or phone display.',
-      'Free centimeter ruler online. Measure lengths with interactive caliper sliders, copy metric readouts, and calibrate to your exact screen DPI.'
+      'Free centimeter ruler online. Measure lengths with interactive caliper sliders, copy metric readouts, and calibrate to your screen scale.'
     ],
     defaultUnit: 'cm',
     defaultMode: 'cm',
@@ -446,8 +446,8 @@ export const PAGES_SEO_REGISTRY: Record<string, PageSeoConfig> = {
     ],
     faqs: [
       {
-        question: 'Is this real online ruler 100% accurate?',
-        answer: 'Yes. Once calibrated using a standard bank card (85.60 mm) or coin, 1 cm and 1 inch on screen match a certified physical workshop ruler with 100% true-to-scale physical accuracy.'
+        question: 'Is this real online ruler accurate when properly calibrated?',
+        answer: 'Yes. Once calibrated using a standard bank card (85.60 mm) or coin, 1 cm and 1 inch on screen match a physical reference ruler with calibrated scale physical accuracy.'
       },
       {
         question: 'How do I know this is a real online ruler and not just a picture?',
@@ -614,7 +614,7 @@ export const PAGES_SEO_REGISTRY: Record<string, PageSeoConfig> = {
       'Virtual Screen Ruler — Calibrated 100% True Scale Measure'
     ],
     metaVariants: [
-      'Free virtual ruler on screen. Measure items in inches, centimeters, and millimeters with hardware PPI calibration. Zero installation, 100% accurate.',
+      'Free virtual ruler on screen. Measure items in inches, centimeters, and millimeters with hardware PPI calibration. Zero installation, accurate when properly calibrated.',
       'Digital virtual ruler tool for laptops, tablets, and phones. Includes interactive calipers, unit conversion, and 1/16th inch fractional readouts.',
       'Looking for a reliable virtual ruler? Calibrate to true 1:1 physical dimensions with a card or coin. Free, private, and works on all browsers.'
     ],
@@ -706,7 +706,7 @@ export const PAGES_SEO_REGISTRY: Record<string, PageSeoConfig> = {
     faqs: [
       {
         question: 'Is 1 cm on screen the same on every monitor?',
-        answer: 'Only if your monitor is calibrated! Because monitors have different pixel sizes, 1 uncalibrated centimeter can be distorted. Use our card calibration to guarantee exact 1 cm scale.'
+        answer: 'Only if your monitor is calibrated! Because monitors have different pixel sizes, 1 uncalibrated centimeter can be distorted. Use our card calibration to help match a 1 cm on-screen reference.'
       }
     ]
   },
