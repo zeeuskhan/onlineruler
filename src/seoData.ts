@@ -29,7 +29,7 @@ export interface PageSeoConfig {
 export const DEFAULT_TOOL_FAQS: FaqItem[] = [
   {
     question: 'How does an online ruler measure actual size on my screen?',
-    answer: 'A standard computer monitor or smartphone display consists of pixels per inch (PPI). Because screen resolutions and physical sizes vary across devices, an uncalibrated digital scale might show 1 inch smaller or larger than reality. RuleScale solves this by letting you calibrate with a standard bank card (85.60 mm) or coin. Once calibrated, our virtual ruler produces calibrated scale physical millimeter, centimeter, and inch measurements on your glass display.'
+    answer: 'A screen ruler needs a display scale to convert CSS pixels into physical centimeters or inches. Screen density, browser zoom and operating-system scaling vary by device. Calibrate against a known physical reference, then verify the result with a second measurement before relying on it.'
   },
   {
     question: 'What is a screen measure tool and how do I use it?',
@@ -84,7 +84,7 @@ export const EXTENDED_FEATURE_FAQS: FaqItem[] = [
   },
   {
     question: 'Can I use this virtual measuring tape without installing an app?',
-    answer: 'Yes, RuleScale is 100% browser-based. It requires no downloads from app stores, no software installations, and no permissions. It loads in milliseconds, respects user privacy with zero tracking, and saves your calibration locally in your browser.'
+    answer: 'Yes. RuleScale runs in a modern browser without an app installation. Calibration settings are saved locally in your browser where supported.'
   },
   {
     question: 'How do I measure an object that is longer than my screen?',
@@ -217,14 +217,14 @@ export const PAGES_SEO_REGISTRY: Record<string, PageSeoConfig> = {
     slug: '/',
     targetKeyword: 'online ruler',
     searchIntent: 'Transactional & Utility: User needs an instant, zero-install ruler on screen to measure a physical object in inches, centimeters, or millimeters at real size.',
-    h1: 'Online Ruler — Real Online Ruler at 100% Actual Size (cm, mm, inch)',
+    h1: 'Online Ruler – Free Screen Ruler in CM, MM & Inches',
     titleVariants: [
-      'Online Ruler — Real Online Ruler at 100% Actual Size',
-      'Real Online Ruler (Actual Size) — Inches, CM & MM Screen Ruler',
-      'Online Ruler — 100% Calibrated Real Online Screen Ruler'
+      'Online Ruler – Free Screen Ruler in CM, MM & Inches',
+      'Real Online Ruler – Calibrated CM, MM & Inch Screen Ruler',
+      'Free Online Ruler – Calibrate Your Screen in CM, MM & Inches'
     ],
     metaVariants: [
-      'Free online ruler calibrated to your screen. Use our real online ruler to measure in cm, mm & inches at 100% actual size. Accurate, instant, and 100% free.',
+      'Use this free online ruler to measure in centimeters, millimeters and inches. Calibrate your screen with a physical reference before measuring.',
       'Accurate real online ruler calibrated to your screen PPI. Zero downloads needed. Measure in inches, centimeters, and millimeters on laptop or mobile.',
       'Instant online ruler and real screen measure tool. Use card or coin calibration for true 1:1 physical dimensions with interactive calipers.'
     ],
@@ -349,14 +349,14 @@ export const PAGES_SEO_REGISTRY: Record<string, PageSeoConfig> = {
     slug: '/online-ruler-cm',
     targetKeyword: 'online ruler cm',
     searchIntent: 'Utility: User needs to measure objects using the metric system in centimeters and millimeters.',
-    h1: 'Online Ruler in Centimeters (CM) — True Actual Size Metric Scale',
+    h1: 'Online Ruler in CM – Free Centimeter & Millimeter Screen Ruler',
     titleVariants: [
-      'Online Ruler CM — 100% Actual Size Metric Screen Ruler',
+      'Online Ruler CM – Free Centimeter & Millimeter Screen Ruler',
       'Centimeter Online Ruler (Actual Size) — Precise 1mm Subdivisions',
       'Screen Ruler CM — Accurate Centimeter & Millimeter Measuring Tool'
     ],
     metaVariants: [
-      'Measure physical items in centimeters (cm) and millimeters (mm) with our calibrated online ruler. 100% actual size, free, with zero downloads.',
+      'Measure everyday items in centimeters and millimeters with a browser-based ruler. Calibrate your screen first for a closer physical-size match.',
       'Actual size online ruler in cm. Calibrate against a debit card or euro coin for 1mm precision on any laptop, monitor, or phone display.',
       'Free centimeter ruler online. Measure lengths with interactive caliper sliders, copy metric readouts, and calibrate to your screen scale.'
     ],
@@ -399,14 +399,14 @@ export const PAGES_SEO_REGISTRY: Record<string, PageSeoConfig> = {
     slug: '/online-ruler-mm',
     targetKeyword: 'online ruler mm',
     searchIntent: 'Precision Measurement: User needs high-precision millimeter measurements for small items like electronics, jewelry, watch bands, or hardware screws.',
-    h1: 'Online Ruler Millimeters (MM) — Precision Screen Caliper Tool',
+    h1: 'Online Ruler in MM – Millimeter Screen Ruler & Caliper',
     titleVariants: [
       'Online Ruler MM — High-Precision Millimeter Screen Ruler',
       'Millimeter Online Ruler (Actual Size) — Exact 1mm Caliper Tool',
       'Online Ruler (MM) — True Scale Millimeter Measuring Instrument'
     ],
     metaVariants: [
-      'Measure small objects with sub-millimeter precision. Online ruler in mm calibrated to actual size. Interactive caliper markers for exact gaps.',
+      'Use an online ruler in millimeters with screen calibration and movable measurement markers for everyday size checks.',
       '100% actual size millimeter ruler online. Measure screws, electronic components, and jewelry with 1mm tick accuracy. Free, no installation.',
       'Precision online ruler (mm). Calibrate with standard bank card or coin. Includes hover position readouts and digital caliper slider controls.'
     ],
@@ -449,9 +449,9 @@ export const PAGES_SEO_REGISTRY: Record<string, PageSeoConfig> = {
     slug: '/actual-size-ruler',
     targetKeyword: 'actual size ruler',
     searchIntent: 'Verification & Scale: User specifically searches for a ruler that matches real-world actual physical size on screen, frustrated by uncalibrated web images.',
-    h1: 'Actual Size Ruler — 1:1 Scale Physical Screen Measuring Tool',
+    h1: 'Actual Size Ruler – Calibrate a Screen Ruler in CM, MM & Inches',
     titleVariants: [
-      'Actual Size Ruler — 1:1 Scale Screen Measure (Card Calibrated)',
+      'Actual Size Ruler – Screen Calibration in CM, MM & Inches',
       'Real Actual Size Ruler Online — 100% True-to-Scale Screen Tool',
       'Actual Size Ruler Online — Calibrate Your Display to True 1:1 Scale'
     ],
@@ -498,9 +498,9 @@ export const PAGES_SEO_REGISTRY: Record<string, PageSeoConfig> = {
     slug: '/real-online-ruler',
     targetKeyword: 'real online ruler',
     searchIntent: 'High-Intent Utility: Users explicitly searching for a "real online ruler" that provides genuine 1:1 true-to-scale physical measurement on computer monitors and smartphone screens.',
-    h1: 'Real Online Ruler — 100% Actual Size Screen Ruler (Calibrated)',
+    h1: 'Real Online Ruler – Free Calibrated Screen Ruler',
     titleVariants: [
-      'Real Online Ruler — 100% Actual Size Calibrated Screen Ruler',
+      'Real Online Ruler – Free Calibrated Screen Ruler',
       'Real Online Ruler (Actual Size) — Free 1:1 Measuring Tool',
       'Accurate Real Online Ruler — Calibrated CM, MM & Inches'
     ],
