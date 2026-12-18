@@ -34,8 +34,8 @@ console.log('✓ Created dist/404.html fallback');
 const routes = [
   {
     path: '/online-ruler-inches',
-    title: 'Online Ruler Inches — Actual Size Imperial 1/16" Screen Ruler',
-    desc: 'Actual size online ruler in inches with fractional 1/16th, 1/8th, and 1/4th subdivisions. Calibrate with a card for true physical accuracy. 100% free.',
+    title: 'Online Ruler Inches — Free Screen Ruler with Fractional Inch Marks',
+    desc: 'Use a free online ruler in inches with fractional markings. Calibrate your display before measuring physical objects on a phone, laptop or monitor.',
     h1: 'Online Ruler in Inches — Actual Size Imperial Screen Ruler',
     keyword: 'Online Ruler Inches',
     faqs: [
@@ -55,9 +55,9 @@ const routes = [
   },
   {
     path: '/online-ruler-cm',
-    title: 'Online Ruler CM — 100% Actual Size Metric Screen Ruler',
-    desc: 'Measure physical items in centimeters (cm) and millimeters (mm) with our calibrated online ruler. 100% actual size, free, with zero downloads.',
-    h1: 'Online Ruler in Centimeters (CM) — True Actual Size Metric Scale',
+    title: 'Online Ruler CM — Free Centimeter Ruler Online with MM Scale',
+    desc: 'Use an online ruler in cm with millimeter marks. Calibrate your phone, laptop or monitor and measure everyday lengths with a free centimeter screen ruler.',
+    h1: 'Online Ruler in Centimeters (CM) — Free Screen Ruler & MM Scale',
     keyword: 'Online Ruler CM',
     faqs: [
       {
@@ -76,7 +76,7 @@ const routes = [
   },
   {
     path: '/online-ruler-mm',
-    title: 'Online Ruler MM — High-Precision Millimeter Screen Ruler',
+    title: 'Online Ruler MM — Free Millimeter Ruler Online and on Screen',
     desc: 'Measure small objects with sub-millimeter precision. Online ruler in mm calibrated to actual size. Interactive caliper markers for exact gaps.',
     h1: 'Online Ruler in Millimeters (MM) — High-Precision Screen Ruler',
     keyword: 'Online Ruler MM',
@@ -93,7 +93,7 @@ const routes = [
   },
   {
     path: '/actual-size-ruler',
-    title: 'Actual Size Ruler — 1:1 Scale Screen Measure (Card Calibrated)',
+    title: 'Actual Size Ruler — Calibrated Screen Ruler in CM, MM & Inches',
     desc: 'True actual size ruler on screen. Calibrate with any credit card or coin for improved scale matching after calibration in cm, mm, and inches. Free & fast.',
     h1: 'Actual Size Ruler on Screen — Calibrated 1:1 Physical Scale',
     keyword: 'Actual Size Ruler',
