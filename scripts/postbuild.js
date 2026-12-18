@@ -183,13 +183,13 @@ const routes = [
   {
     path: '/virtual-ruler',
     title: 'Virtual Ruler — Free Online Virtual Measuring Tool (Actual Size)',
-    desc: 'Free virtual ruler on screen. Measure items in inches, centimeters, and millimeters with hardware PPI calibration. Zero installation, 100% accurate.',
+    desc: 'Free virtual ruler on screen. Measure items in inches, centimeters, and millimeters with hardware PPI calibration. Zero installation, accurate when properly calibrated.',
     h1: 'Virtual Ruler — Zero-Install Actual Size Measuring Tool',
     keyword: 'Virtual Ruler',
     faqs: [
       {
-        q: 'Is there a virtual ruler that is 100% accurate on screen?',
-        a: 'Yes. RuleScale is a calibrated virtual ruler that adjusts to your exact screen DPI, ensuring on-screen millimeters and inches match physical instruments.'
+        q: 'Is there a virtual ruler that is accurate when properly calibrated on screen?',
+        a: 'Yes. RuleScale is a calibrated virtual ruler that adjusts to your screen scale, ensuring on-screen millimeters and inches match physical instruments.'
       }
     ]
   },
@@ -456,8 +456,8 @@ for (const route of routes) {
       a: 'Yes. Any glass screen can function as a high-precision physical measuring scale. RuleScale uses calibrated pixels-per-inch (PPI) rendering so on-screen markings match real-world physical centimeters, millimeters, and inches. You can lay small items directly on the glass surface or align items with the edge markings.'
     },
     {
-      q: 'Is there a virtual ruler that is 100% accurate?',
-      a: 'A web ruler is only accurate if it accounts for your display\'s unique physical pixel density. While uncalibrated tools guess standard 96 DPI (often causing 10% to 30% error on modern displays), RuleScale provides interactive credit card and coin calibration to help match the physical scale true-to-scale physical dimensions.'
+      q: 'Is there a virtual ruler that is accurate when properly calibrated?',
+      a: 'A web ruler is only accurate if it accounts for your display\'s unique physical pixel density. While uncalibrated tools guess standard 96 DPI (which can differ from the physical pixel density of a display), RuleScale provides interactive credit card and coin calibration to help match the physical scale true-to-scale physical dimensions.'
     },
     {
       q: 'How do I show 1 cm or 1 inch actual size on my screen?',
