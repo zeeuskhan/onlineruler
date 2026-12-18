@@ -9,7 +9,7 @@ import {
   ShieldCheck, HelpCircle, Layers, ArrowRight, Laptop, Smartphone, 
   Monitor, Calendar, UserCheck, AlertCircle 
 } from 'lucide-react';
-import { PageSeoConfig, E_E_A_T_AUTHOR, getFullPageFaqs } from '../seoData';
+import { PageSeoConfig, E_E_A_T_AUTHOR, getFullPageFaqs, getPageContentSections } from '../seoData';
 import { CalibrationData } from '../types';
 import AdBanner from './AdBanner';
 
@@ -143,9 +143,9 @@ export default function SeoContentSection({ onOpenCalibration, onOpenRealRuler, 
       </section>
 
       {/* Dynamic Content Sections from Page Config (600-1000 words E-E-A-T depth) */}
-      {config?.contentSections && config.contentSections.length > 0 && (
+      {getPageContentSections(config).length > 0 && (
         <section className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-3xl p-6 sm:p-8 shadow-xs space-y-6">
-          {config.contentSections.map((sec, idx) => (
+          {getPageContentSections(config).map((sec, idx) => (
             <div key={idx} className="space-y-2 border-b border-zinc-100 dark:border-zinc-800 pb-5 last:border-b-0 last:pb-0">
               <h3 className="text-base sm:text-lg font-bold text-zinc-900 dark:text-zinc-50 tracking-tight">
                 {sec.heading}
