@@ -123,11 +123,50 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/icon-192.png" />
 
-    <!-- Schema.org Structured Data (JSON-LD) for Search Engine Rich Snippets -->
-    <script type="application/ld+json">
+    <!-- Schema.org Structured Data (JSON-LD) -->
+    <script id="rulescale-jsonld" type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://rulerscale.vercel.app/#organization",
+          "name": "RuleScale & Murata Design",
+          "url": "https://rulerscale.vercel.app/",
+          "logo": "https://rulerscale.vercel.app/favicon.svg"
+        },
+        {
+          "@type": "Person",
+          "@id": "https://rulerscale.vercel.app/#author",
+          "name": "Murtaza Darvesh",
+          "jobTitle": "Lead Front-End Engineer & Tool Architect",
+          "worksFor": {
+            "@id": "https://rulerscale.vercel.app/#organization"
+          }
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://rulerscale.vercel.app/#website",
+          "url": "https://rulerscale.vercel.app/",
+          "name": "RuleScale - Online Ruler & Screen Measure",
+          "description": "Free online ruler calibrated to your screen for actual size measurements in centimeters, millimeters, and inches.",
+          "publisher": {
+            "@id": "https://rulerscale.vercel.app/#organization"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://rulerscale.vercel.app/#webpage",
+          "url": "https://rulerscale.vercel.app/",
+          "name": "Online Ruler — Real Online Ruler at 100% Actual Size",
+          "description": "Free online ruler calibrated to your screen. Use our real online ruler to measure in cm, mm & inches at 100% actual size. Accurate, instant, and 100% free.",
+          "isPartOf": {
+            "@id": "https://rulerscale.vercel.app/#website"
+          },
+          "mainEntity": {
+            "@id": "https://rulerscale.vercel.app/#webapp"
+          }
+        },
         {
           "@type": "WebApplication",
           "@id": "https://rulerscale.vercel.app/#webapp",
@@ -139,11 +178,9 @@
             "Accurate Ruler",
             "Screen Ruler",
             "Virtual Ruler",
-            "Ruler Online",
-            "Measurer Online",
-            "Internet Ruler"
+            "Ruler Online"
           ],
-          "description": "Free online ruler showing actual size on any screen with card calibration for inches, centimeters, and millimeters.",
+          "description": "Free online ruler showing actual size on any screen with card or coin calibration for inches, centimeters, and millimeters.",
           "url": "https://rulerscale.vercel.app/",
           "applicationCategory": "UtilitiesApplication",
           "operatingSystem": "All",
@@ -153,34 +190,17 @@
             "price": "0",
             "priceCurrency": "USD"
           },
-          "aggregateRating": {
-            "@type": "AggregateRating",
-            "ratingValue": "4.9",
-            "ratingCount": "1280",
-            "bestRating": "5",
-            "worstRating": "1"
+          "author": {
+            "@id": "https://rulerscale.vercel.app/#author"
           },
           "featureList": [
-            "Credit card calibration for true 1:1 physical size",
+            "Credit card and coin calibration for 1:1 physical size",
             "Dual Imperial inches (1/16th) and Metric cm/mm scale",
             "Interactive movable caliper sliders with copyable readings",
             "Full-screen 4-edge viewport ruler overlay",
             "Online camera ruler for physical object measurement",
             "Zero download, privacy-first client-side calculation"
           ]
-        },
-        {
-          "@type": "WebSite",
-          "@id": "https://rulerscale.vercel.app/#website",
-          "url": "https://rulerscale.vercel.app/",
-          "name": "RuleScale - Online Ruler & Screen Measure",
-          "publisher": {
-            "@type": "Organization",
-            "@id": "https://rulerscale.vercel.app/#organization",
-            "name": "RuleScale & Murata Design",
-            "url": "https://rulerscale.vercel.app/",
-            "logo": "https://rulerscale.vercel.app/favicon.svg"
-          }
         },
         {
           "@type": "BreadcrumbList",
@@ -198,7 +218,7 @@
           "@type": "HowTo",
           "@id": "https://rulerscale.vercel.app/#howto-calibrate",
           "name": "How to Calibrate an Online Ruler to 100% Actual Size",
-          "description": "Step-by-step instructions to calibrate your screen using a standard credit card or coin for guaranteed 1:1 true physical measurement.",
+          "description": "Step-by-step instructions to calibrate your screen using a standard credit card or coin for 1:1 physical measurement.",
           "totalTime": "PT1M",
           "step": [
             {
@@ -233,7 +253,7 @@
               "name": "How does an online ruler measure actual size on my screen?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "RuleScale calibrates against standard physical objects like a bank card (85.60 mm) or coin. This calculates your display's exact pixels per inch (PPI), rendering 100% true-to-scale physical millimeter, centimeter, and inch markings on your screen."
+                "text": "RuleScale calibrates against standard physical objects like a bank card (85.60 mm) or coin. This calculates your display's exact pixels per inch (PPI), rendering true-to-scale physical millimeter, centimeter, and inch markings on your screen."
               }
             },
             {
@@ -249,7 +269,7 @@
               "name": "What makes this an accurate ruler compared to standard web rulers?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Unlike basic web rulers that assume a generic 96 DPI, RuleScale includes dynamic PPI calibration, pre-configured hardware profiles (MacBook, iPad, iPhone, Dell, Samsung), and millimeter subdivision zooming to guarantee 1:1 physical accuracy."
+                "text": "Unlike basic web rulers that assume a generic 96 DPI, RuleScale includes dynamic PPI calibration, pre-configured hardware profiles (MacBook, iPad, iPhone, Dell, Samsung), and millimeter subdivision zooming to provide 1:1 physical accuracy once calibrated."
               }
             },
             {
