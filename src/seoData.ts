@@ -169,6 +169,11 @@ export const SEARCH_INTENT_SECTIONS: Record<string, { heading: string; body: str
     'This computer ruler is intended for laptop, desktop and monitor users looking for a ruler in browser or ruler on computer screen. Use physical-unit scale for objects and pixel mode for digital layouts.',
     'Screen size alone does not determine physical scale. Pixel density, operating-system scaling and browser zoom all matter, so calibrate on the display where you plan to measure. A laptop screen ruler, monitor ruler or ruler on computer screen can be used for quick checks, while pixel mode is better for measuring interface spacing.'
   ] }],
+  '/ruler-overlay': [{ heading: 'Browser Ruler Overlay for Screen Edges, Guides and Layout Checks', body: [
+    'Use the ruler overlay when you need measurement guides around the browser viewport instead of a ruler across the center of the page. The top, bottom and side scales help compare page elements, windows, documents and on-screen layouts.',
+    'A screen ruler overlay can be useful for checking spacing in a web design, aligning an image or comparing an object against a display edge. Switch to a full-screen view when you need more room, and use pixel measurements for digital layouts.',
+    'Physical centimeter or inch markings still depend on display calibration. Recheck the scale after changing devices, browser zoom or display scaling; the overlay is a visual aid, not a certified measuring instrument.'
+  ] }],
   '/camera-ruler': [{ heading: 'Online Ruler Camera and Live Measurement: Important Limits', body: [
     'Searches for online ruler camera and live measurement online refer to measuring through a phone camera or webcam. A camera view can help inspect an object, but screen calibration does not calibrate camera perspective or object distance.',
     'Reliable camera-based measurement requires camera geometry and a known reference in the same plane. Do not treat a screen ruler overlay as a verified camera measurement.'
@@ -505,9 +510,9 @@ export const PAGES_SEO_REGISTRY: Record<string, PageSeoConfig> = {
       'Accurate Real Online Ruler — Calibrated CM, MM & Inches'
     ],
     metaVariants: [
-      'Looking for a real online ruler? Calibrate to 100% actual physical size with a credit card. Measure objects in cm, mm & inches on any screen. Free.',
-      'Free real online ruler calibrated to your monitor or phone. True-to-scale 1:1 measurement in centimeters, millimeters, and inches with zero downloads.',
-      'Instant real online ruler showing true physical dimensions on your display glass. Slide movable calipers to measure small objects with precision.'
+      'Use this free real online ruler to measure in cm, mm and inches. Calibrate the display with a physical reference before checking object sizes.',
+      'A browser-based real online ruler for centimeters, millimeters and inches. Works on phones, tablets and computers after display calibration.',
+      'Open a real online ruler in your browser, calibrate the display, and use movable markers to estimate the size of small everyday objects.'
     ],
     defaultUnit: 'cm',
     defaultMode: 'dual',
@@ -612,7 +617,7 @@ export const PAGES_SEO_REGISTRY: Record<string, PageSeoConfig> = {
     metaVariants: [
       'Full-screen ruler overlay hugging all 4 display edges. Drag guidelines across your viewport, track mouse coordinates, and measure in cm or inches.',
       'Interactive ruler overlay for your browser. Toggle top, bottom, left, and right rulers with precision crosshair tracking. 100% free web app.',
-      'Ranked #1 for ruler overlay: Multi-edge screen measuring overlay with movable control panel, dark mode, and persistent drag-and-drop guidelines.'
+      'Use a browser ruler overlay with top, bottom and side scales, movable guides and a full-screen view for screen-layout checks.'
     ],
     defaultUnit: 'cm',
     defaultMode: 'dual',
