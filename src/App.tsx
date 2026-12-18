@@ -250,13 +250,6 @@ export default function App() {
               'price': '0',
               'priceCurrency': 'USD',
             },
-            'aggregateRating': {
-              '@type': 'AggregateRating',
-              'ratingValue': '4.9',
-              'ratingCount': '1280',
-              'bestRating': '5',
-              'worstRating': '1',
-            },
             'featureList': [
               'Credit card calibration for true 1:1 physical size',
               'Dual Imperial inches (1/16th) and Metric cm/mm scale',
@@ -278,8 +271,8 @@ export default function App() {
                   '@id': `${canonicalHref}#howto-calibrate`,
                   'name': pageConfig
                     ? `How to Use ${pageConfig.targetKeyword} at 100% Actual Size`
-                    : 'How to Calibrate an Online Ruler to 100% Actual Size',
-                  'description': 'Step-by-step instructions to calibrate your screen using a standard credit card or coin for guaranteed 1:1 true physical measurement.',
+                    : 'How to Calibrate an Online Ruler',
+                  'description': 'Step-by-step instructions to calibrate your screen using a standard credit card or coin to help match the on-screen scale to a physical reference.',
                   'totalTime': 'PT1M',
                   'step': [
                     {
@@ -725,7 +718,7 @@ export default function App() {
                 <strong className="text-sm font-extrabold text-zinc-900 dark:text-zinc-50">RuleScale Measuring Suite</strong>
               </div>
               <p className="text-zinc-400 text-[11px] leading-relaxed max-w-sm">
-                The world&apos;s most accurate online ruler and virtual screen measure tool. Calibrated against ISO/IEC bank cards and verified coins for guaranteed 1:1 true physical scale.
+                A browser-based online ruler and screen measuring tool. Calibrate against a physical reference to improve the on-screen scale; results can vary by device and settings.
               </p>
               <div className="text-[10px] text-zinc-400 font-mono space-y-0.5">
                 <div>Active Scale: <strong className="text-indigo-600 dark:text-indigo-400">{calibration.ppi} DPI Resolution</strong></div>
