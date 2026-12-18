@@ -64,7 +64,7 @@ export const EXTENDED_FEATURE_FAQS: FaqItem[] = [
   },
   {
     question: 'Is there a virtual ruler that is 100% accurate?',
-    answer: 'A web ruler is only accurate if it accounts for your display\'s unique physical pixel density. While uncalibrated tools guess standard 96 DPI (often causing 10% to 30% error on modern displays), RuleScale provides interactive credit card and coin calibration to guarantee exact 1:1 true-to-scale physical dimensions.'
+    answer: 'A web ruler is only accurate if it accounts for your display\'s unique physical pixel density. While uncalibrated tools guess standard 96 DPI (often causing 10% to 30% error on modern displays), RuleScale provides interactive credit card and coin calibration to help match the physical scale true-to-scale physical dimensions.'
   },
   {
     question: 'How do I show 1 cm or 1 inch actual size on my screen?',
@@ -362,8 +362,8 @@ export const PAGES_SEO_REGISTRY: Record<string, PageSeoConfig> = {
       'Actual Size Ruler Online — Calibrate Your Display to True 1:1 Scale'
     ],
     metaVariants: [
-      'True actual size ruler on screen. Calibrate with any credit card or coin for guaranteed 1:1 physical accuracy in cm, mm, and inches. Free & fast.',
-      'Frustrated with fake ruler images that aren\'t actual size? Calibrate your display in 10 seconds and measure real objects with 100% physical accuracy.',
+      'True actual size ruler on screen. Calibrate with any credit card or coin for improved scale matching after calibration in cm, mm, and inches. Free & fast.',
+      'Frustrated with fake ruler images that aren\'t actual size? Calibrate your display in 10 seconds and measure real objects with physical-scale matching after calibration.',
       '100% actual size ruler. Locks your monitor\'s exact DPI using a standard ISO card. Measure items in real inches and centimeters on any browser.'
     ],
     defaultUnit: 'cm',
