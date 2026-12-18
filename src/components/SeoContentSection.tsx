@@ -89,29 +89,29 @@ export default function SeoContentSection({ onOpenCalibration, onOpenRealRuler, 
           </div>
 
           <h2 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-zinc-900 dark:text-zinc-50 tracking-tight leading-tight">
-            {config ? config.h1 : 'Accurate Screen Ruler & Measurer Online (100% Actual Size)'}
+            {config ? config.h1 : 'Online Screen Ruler & Measurement Tool'}
           </h2>
 
           <p className="text-sm sm:text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
             {config?.summary || (
               <>
-                Welcome to <strong>RuleScale</strong>, the web&apos;s most reliable <strong>online ruler</strong> and <strong>real online ruler</strong> measuring tool. When you need to measure a physical object but don&apos;t have a tape measure handy, our <strong>virtual ruler</strong> transforms your laptop, desktop monitor, tablet, or smartphone screen into a calibrated, pinpoint-precise physical measuring scale.
+                Welcome to <strong>RuleScale</strong>, a free <strong>online ruler</strong> and <strong>screen measurement tool</strong>. Use the virtual ruler on a laptop, desktop monitor, tablet or smartphone to compare dimensions in centimeters, millimeters, inches or pixels. Calibrate the display before using physical-unit markings.
               </>
             )}
           </p>
 
           <p className="text-sm sm:text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
-            Use it as a real online ruler, on-screen ruler, or digital ruler on your computer, monitor, laptop, phone, or tablet in centimeters, millimeters, and inches at 100% actual real size once calibrated.
+            Use it as an online ruler, on-screen ruler or digital ruler in centimeters, millimeters and inches. Screen scale can vary, so calibrate and verify it on each device.
           </p>
 
           {/* Key Advantages Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-4">
             <div className="p-3.5 bg-zinc-50 dark:bg-zinc-800/60 rounded-xl border border-zinc-150 dark:border-zinc-700/60">
               <span className="text-indigo-600 dark:text-indigo-400 font-extrabold text-xs block mb-1">
-                ✓ 100% Accurate Ruler
+                ✓ Calibratable Screen Ruler
               </span>
               <p className="text-[11px] text-zinc-500 dark:text-zinc-400 leading-snug">
-                Card &amp; coin calibration ensures true 1:1 physical millimeter scale.
+                Card and reference calibration help match the displayed physical scale.
               </p>
             </div>
             <div className="p-3.5 bg-zinc-50 dark:bg-zinc-800/60 rounded-xl border border-zinc-150 dark:border-zinc-700/60">
