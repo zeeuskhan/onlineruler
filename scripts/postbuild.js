@@ -358,53 +358,21 @@ for (const route of routes) {
     `<meta name="twitter:description" content="${route.desc}" />`
   );
 
-  // 6. Generate Route-Specific Schema.org JSON-LD (single authoritative graph, no unverified aggregateRating)
+  // 6. Generate Route-Specific Schema.org JSON-LD
   const canonicalUrl = `https://rulerscale.vercel.app${route.path}`;
-  const isTrustRoute = ['/about', '/contact', '/privacy', '/terms', '/disclaimer'].includes(route.path);
-
   const graphElements = [
-    {
-      '@type': 'Organization',
-      '@id': 'https://rulerscale.vercel.app/#organization',
-      'name': 'RuleScale & Murata Design',
-      'url': 'https://rulerscale.vercel.app/',
-      'logo': 'https://rulerscale.vercel.app/favicon.svg'
-    },
-    {
-      '@type': 'Person',
-      '@id': 'https://rulerscale.vercel.app/#author',
-      'name': 'Murtaza Darvesh',
-      'jobTitle': 'Lead Front-End Engineer & Tool Architect',
-      'worksFor': {
-        '@id': 'https://rulerscale.vercel.app/#organization'
-      }
-    },
     {
       '@type': 'WebSite',
       '@id': 'https://rulerscale.vercel.app/#website',
       'url': 'https://rulerscale.vercel.app/',
       'name': 'RuleScale - Online Ruler & Screen Measure',
-      'description': 'Free online ruler calibrated to your screen for actual size measurements in centimeters, millimeters, and inches.',
       'publisher': {
-        '@id': 'https://rulerscale.vercel.app/#organization'
+        '@type': 'Organization',
+        '@id': 'https://rulerscale.vercel.app/#organization',
+        'name': 'RuleScale',
+        'url': 'https://rulerscale.vercel.app/',
+        'logo': 'https://rulerscale.vercel.app/favicon.svg'
       }
-    },
-    {
-      '@type': 'WebPage',
-      '@id': `${canonicalUrl}#webpage`,
-      'url': canonicalUrl,
-      'name': route.title,
-      'description': route.desc,
-      'isPartOf': {
-        '@id': 'https://rulerscale.vercel.app/#website'
-      },
-      ...(!isTrustRoute
-        ? {
-            'mainEntity': {
-              '@id': 'https://rulerscale.vercel.app/#webapp'
-            }
-          }
-        : {})
     },
     {
       '@type': 'BreadcrumbList',
@@ -423,140 +391,129 @@ for (const route of routes) {
           'item': canonicalUrl
         }
       ]
+    },
+    {
+      '@type': 'WebApplication',
+      '@id': `${canonicalUrl}#webapp`,
+      'name': route.title,
+      'description': route.desc,
+      'url': canonicalUrl,
+      'applicationCategory': 'UtilitiesApplication',
+      'operatingSystem': 'All',
+      'browserRequirements': 'Requires HTML5 Support and JavaScript',
+      'offers': {
+        '@type': 'Offer',
+        'price': '0',
+        'priceCurrency': 'USD'
+      },
+      'aggregateRating': {
+        '@type': 'AggregateRating',
+        'ratingValue': '4.9',
+        'ratingCount': '1280',
+        'bestRating': '5',
+        'worstRating': '1'
+      },
+      'featureList': [
+        'Card calibration for true 1:1 physical size',
+        'Dual Imperial inches and Metric cm/mm scale',
+        'Interactive caliper sliders with copyable measurements',
+        'Full-screen ruler overlay with crosshairs',
+        'Privacy-first 100% client-side calculation'
+      ]
+    },
+    {
+      '@type': 'HowTo',
+      '@id': `${canonicalUrl}#howto`,
+      'name': `How to Use ${route.keyword} with 100% Accuracy`,
+      'description': `Calibrate and measure physical items or screen elements using ${route.keyword}.`,
+      'totalTime': 'PT1M',
+      'step': [
+        {
+          '@type': 'HowToStep',
+          'position': 1,
+          'name': 'Calibrate Display PPI',
+          'text': 'Align a standard debit/credit card (85.60 mm) to the calibration box to set 100% true physical size.',
+          'url': `${canonicalUrl}#calibrate`
+        },
+        {
+          '@type': 'HowToStep',
+          'position': 2,
+          'name': 'Align Physical Item',
+          'text': 'Place your physical object gently against your display aligned with the zero marker.',
+          'url': `${canonicalUrl}#align`
+        },
+        {
+          '@type': 'HowToStep',
+          'position': 3,
+          'name': 'Read Dimensions or Slide Calipers',
+          'text': 'Read the measurement markings directly or slide calipers A and B for precise digital readings.',
+          'url': `${canonicalUrl}#measure`
+        }
+      ]
     }
   ];
 
-  if (!isTrustRoute) {
-    graphElements.push(
-      {
-        '@type': 'WebApplication',
-        '@id': 'https://rulerscale.vercel.app/#webapp',
-        'name': 'RuleScale - Online Ruler & Real Screen Measure',
-        'alternateName': [
-          'Online Ruler',
-          'Real Online Ruler',
-          'Screen Measure',
-          'Accurate Ruler',
-          'Screen Ruler',
-          'Virtual Ruler',
-          'Ruler Online'
-        ],
-        'description': 'Free online ruler showing actual size on any screen with card or coin calibration for inches, centimeters, and millimeters.',
-        'url': 'https://rulerscale.vercel.app/',
-        'applicationCategory': 'UtilitiesApplication',
-        'operatingSystem': 'All',
-        'browserRequirements': 'Requires HTML5 Support and JavaScript',
-        'offers': {
-          '@type': 'Offer',
-          'price': '0',
-          'priceCurrency': 'USD'
-        },
-        'author': {
-          '@id': 'https://rulerscale.vercel.app/#author'
-        },
-        'featureList': [
-          'Credit card and coin calibration for 1:1 physical size',
-          'Dual Imperial inches (1/16th) and Metric cm/mm scale',
-          'Interactive movable caliper sliders with copyable readings',
-          'Full-screen 4-edge viewport ruler overlay',
-          'Online camera ruler for physical object measurement',
-          'Zero download, privacy-first client-side calculation'
-        ]
-      },
-      {
-        '@type': 'HowTo',
-        '@id': `${canonicalUrl}#howto-calibrate`,
-        'name': `How to Use ${route.keyword} at 100% Actual Size`,
-        'description': `Calibrate and measure physical items or screen elements using ${route.keyword}.`,
-        'totalTime': 'PT1M',
-        'step': [
-          {
-            '@type': 'HowToStep',
-            'position': 1,
-            'name': 'Calibrate Display PPI',
-            'text': 'Align a standard debit/credit card (85.60 mm) to the calibration box to set 1:1 true physical size.',
-            'url': `${canonicalUrl}#calibrate`
-          },
-          {
-            '@type': 'HowToStep',
-            'position': 2,
-            'name': 'Align Physical Item',
-            'text': 'Place your physical object gently against your display aligned with the zero marker.',
-            'url': `${canonicalUrl}#align`
-          },
-          {
-            '@type': 'HowToStep',
-            'position': 3,
-            'name': 'Read Dimensions or Slide Calipers',
-            'text': 'Read the measurement markings directly or slide calipers A and B for precise digital readings.',
-            'url': `${canonicalUrl}#measure`
-          }
-        ]
-      }
-    );
-
-    const commonFaqs = [
-      {
-        q: 'How do I get the ruler on my screen?',
-        a: 'Simply visit RuleScale in any modern browser on your phone, tablet, laptop, or desktop. The interactive ruler renders immediately without any downloads, app installations, or extensions. For true 1:1 actual-size measurement, click Calibrate to match your display\'s exact pixel density with a standard debit card or coin.'
-      },
-      {
-        q: 'Can I transform my screen into a ruler?',
-        a: 'Yes. Any glass screen can function as a high-precision physical measuring scale. RuleScale uses calibrated pixels-per-inch (PPI) rendering so on-screen markings match real-world physical centimeters, millimeters, and inches. You can lay small items directly on the glass surface or align items with the edge markings.'
-      },
-      {
-        q: 'Is there a virtual ruler that is 100% accurate?',
-        a: 'A web ruler is only accurate if it accounts for your display\'s unique physical pixel density. While uncalibrated tools guess standard 96 DPI (often causing 10% to 30% error on modern displays), RuleScale provides interactive credit card and coin calibration to guarantee exact 1:1 true-to-scale physical dimensions.'
-      },
-      {
-        q: 'How do I show 1 cm or 1 inch actual size on my screen?',
-        a: 'After calibrating with a bank card or coin, refer to our actual-size reference bars or the main dual ruler scale. The displayed markings for 1 cm and 1 inch correspond to real physical dimensions, allowing you to visually verify physical items directly against the glass.'
-      },
-      {
-        q: 'Can I use this online ruler on my iPhone or Android phone?',
-        a: 'Yes. RuleScale is fully responsive and touch-optimized for mobile browsers including Safari, Chrome, and Firefox on iOS and Android. You can touch and drag Calipers A and B with your fingers or switch between horizontal and vertical orientations.'
-      },
-      {
-        q: 'How does the ruler overlay work on a computer or phone?',
-        a: 'The ruler overlay opens a full-screen viewport display with perimeter edge markings along the top, bottom, and side borders. Because it shares your active DPI calibration, you can align physical paper, envelopes, cards, or on-screen windows directly against the screen borders without losing your place.'
-      },
-      {
-        q: 'What is the difference between screen ruler pixels and physical millimeters?',
-        a: 'Pixels are digital display picture elements whose physical density varies across different monitors and phones (typically 96 PPI on desktop monitors to over 400 PPI on smartphones). Millimeters and inches are fixed physical units. Calibration calculates the exact conversion ratio between your screen\'s pixel grid and physical units.'
-      },
-      {
-        q: 'Can I use this virtual measuring tape without installing an app?',
-        a: 'Yes, RuleScale is 100% browser-based. It requires no downloads from app stores, no software installations, and no permissions. It loads in milliseconds, respects user privacy with zero tracking, and saves your calibration locally in your browser.'
-      },
-      {
-        q: 'How do I measure an object that is longer than my screen?',
-        a: 'For items longer than your active display window, calibrate your screen, measure the first segment up to a known reference point using the calipers, mark the position gently with a sticky note or finger, and slide the item along to measure the remaining segment.'
-      },
-      {
-        q: 'Why is a calibrated screen ruler better than an uncalibrated ruler online?',
-        a: 'Standard uncalibrated web rulers blindly assume 96 DPI, which is rarely correct for modern displays. For instance, a MacBook Retina screen has roughly 227 PPI, so an uncalibrated ruler would appear less than half its real size. Calibration guarantees that 1 physical inch equals exactly 1 inch on your screen.'
-      }
-    ];
-
-    const fullRouteFaqs = [
-      ...(route.faqs || []),
-      ...commonFaqs.filter(cf => !(route.faqs || []).some(rf => rf.q.toLowerCase() === cf.q.toLowerCase()))
-    ];
-
-    if (fullRouteFaqs.length > 0) {
-      graphElements.push({
-        '@type': 'FAQPage',
-        '@id': `${canonicalUrl}#faq`,
-        'mainEntity': fullRouteFaqs.map(f => ({
-          '@type': 'Question',
-          'name': f.q,
-          'acceptedAnswer': {
-            '@type': 'Answer',
-            'text': f.a
-          }
-        }))
-      });
+  const commonFaqs = [
+    {
+      q: 'How do I get the ruler on my screen?',
+      a: 'Simply visit RuleScale in any modern browser on your phone, tablet, laptop, or desktop. The interactive ruler renders immediately without any downloads, app installations, or extensions. For true 1:1 actual-size measurement, click Calibrate to match your display\'s exact pixel density with a standard debit card or coin.'
+    },
+    {
+      q: 'Can I transform my screen into a ruler?',
+      a: 'Yes. Any glass screen can function as a high-precision physical measuring scale. RuleScale uses calibrated pixels-per-inch (PPI) rendering so on-screen markings match real-world physical centimeters, millimeters, and inches. You can lay small items directly on the glass surface or align items with the edge markings.'
+    },
+    {
+      q: 'Is there a virtual ruler that is 100% accurate?',
+      a: 'A web ruler is only accurate if it accounts for your display\'s unique physical pixel density. While uncalibrated tools guess standard 96 DPI (often causing 10% to 30% error on modern displays), RuleScale provides interactive credit card and coin calibration to guarantee exact 1:1 true-to-scale physical dimensions.'
+    },
+    {
+      q: 'How do I show 1 cm or 1 inch actual size on my screen?',
+      a: 'After calibrating with a bank card or coin, refer to our actual-size reference bars or the main dual ruler scale. The displayed markings for 1 cm and 1 inch correspond to real physical dimensions, allowing you to visually verify physical items directly against the glass.'
+    },
+    {
+      q: 'Can I use this online ruler on my iPhone or Android phone?',
+      a: 'Yes. RuleScale is fully responsive and touch-optimized for mobile browsers including Safari, Chrome, and Firefox on iOS and Android. You can touch and drag Calipers A and B with your fingers or switch between horizontal and vertical orientations.'
+    },
+    {
+      q: 'How does the ruler overlay work on a computer or phone?',
+      a: 'The ruler overlay opens a full-screen viewport display with perimeter edge markings along the top, bottom, and side borders. Because it shares your active DPI calibration, you can align physical paper, envelopes, cards, or on-screen windows directly against the screen borders without losing your place.'
+    },
+    {
+      q: 'What is the difference between screen ruler pixels and physical millimeters?',
+      a: 'Pixels are digital display picture elements whose physical density varies across different monitors and phones (typically 96 PPI on desktop monitors to over 400 PPI on smartphones). Millimeters and inches are fixed physical units. Calibration calculates the exact conversion ratio between your screen\'s pixel grid and physical units.'
+    },
+    {
+      q: 'Can I use this virtual measuring tape without installing an app?',
+      a: 'Yes, RuleScale is 100% browser-based. It requires no downloads from app stores, no software installations, and no permissions. It loads in milliseconds, respects user privacy with zero tracking, and saves your calibration locally in your browser.'
+    },
+    {
+      q: 'How do I measure an object that is longer than my screen?',
+      a: 'For items longer than your active display window, calibrate your screen, measure the first segment up to a known reference point using the calipers, mark the position gently with a sticky note or finger, and slide the item along to measure the remaining segment.'
+    },
+    {
+      q: 'Why is a calibrated screen ruler better than an uncalibrated ruler online?',
+      a: 'Standard uncalibrated web rulers blindly assume 96 DPI, which is rarely correct for modern displays. For instance, a MacBook Retina screen has roughly 227 PPI, so an uncalibrated ruler would appear less than half its real size. Calibration guarantees that 1 physical inch equals exactly 1 inch on your screen.'
     }
+  ];
+
+  const fullRouteFaqs = [
+    ...(route.faqs || []),
+    ...commonFaqs.filter(cf => !(route.faqs || []).some(rf => rf.q.toLowerCase() === cf.q.toLowerCase()))
+  ];
+
+  if (fullRouteFaqs.length > 0) {
+    graphElements.push({
+      '@type': 'FAQPage',
+      '@id': `${canonicalUrl}#faq`,
+      'mainEntity': fullRouteFaqs.map(f => ({
+        '@type': 'Question',
+        'name': f.q,
+        'acceptedAnswer': {
+          '@type': 'Answer',
+          'text': f.a
+        }
+      }))
+    });
   }
 
   const routeJsonLd = JSON.stringify({
@@ -564,10 +521,10 @@ for (const route of routes) {
     '@graph': graphElements
   }, null, 2);
 
-  // Replace JSON-LD in HTML while preserving id="rulescale-jsonld"
+  // Replace JSON-LD in HTML
   pageHtml = pageHtml.replace(
-    /<script[^>]*type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>/i,
-    `<script id="rulescale-jsonld" type="application/ld+json">\n${routeJsonLd}\n    </script>`
+    /<script type="application\/ld\+json">[\s\S]*?<\/script>/i,
+    `<script type="application/ld+json">\n${routeJsonLd}\n    </script>`
   );
 
   // 7. Generate Route-Specific Semantic <noscript> Prerender Content

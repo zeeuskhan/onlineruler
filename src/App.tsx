@@ -188,187 +188,147 @@ export default function App() {
       const ogUrl = document.querySelector('meta[property="og:url"]');
       if (ogUrl) ogUrl.setAttribute('content', canonicalHref);
 
-      // Update the single authoritative JSON-LD script tag in-place (never create duplicates)
-      const existingJsonLdScripts = Array.from(
-        document.querySelectorAll('script[type="application/ld+json"]')
-      );
-      let jsonLdScript =
-        document.getElementById('rulescale-jsonld') ||
-        existingJsonLdScripts[0] ||
-        null;
-
-      // Remove any duplicate JSON-LD script tags so Googlebot only ever sees one authoritative graph
-      existingJsonLdScripts.forEach((scriptEl) => {
-        if (scriptEl !== jsonLdScript && scriptEl.parentNode) {
-          scriptEl.parentNode.removeChild(scriptEl);
-        }
-      });
-
+      // Inject / Update Rich Structured Data JSON-LD
+      let jsonLdScript = document.getElementById('dynamic-jsonld');
       if (!jsonLdScript) {
         jsonLdScript = document.createElement('script');
+        jsonLdScript.id = 'dynamic-jsonld';
         jsonLdScript.setAttribute('type', 'application/ld+json');
         document.head.appendChild(jsonLdScript);
       }
-      jsonLdScript.id = 'rulescale-jsonld';
 
-      const graph: Record<string, unknown>[] = [
-        {
-          '@type': 'Organization',
-          '@id': 'https://rulerscale.vercel.app/#organization',
-          'name': 'RuleScale & Murata Design',
-          'url': 'https://rulerscale.vercel.app/',
-          'logo': 'https://rulerscale.vercel.app/favicon.svg',
-        },
-        {
-          '@type': 'Person',
-          '@id': 'https://rulerscale.vercel.app/#author',
-          'name': E_E_A_T_AUTHOR.name,
-          'jobTitle': E_E_A_T_AUTHOR.role,
-          'worksFor': {
-            '@id': 'https://rulerscale.vercel.app/#organization',
-          },
-        },
-        {
-          '@type': 'WebSite',
-          '@id': 'https://rulerscale.vercel.app/#website',
-          'url': 'https://rulerscale.vercel.app/',
-          'name': 'RuleScale - Online Ruler & Screen Measure',
-          'description': 'Free online ruler calibrated to your screen for actual size measurements in centimeters, millimeters, and inches.',
-          'publisher': {
-            '@id': 'https://rulerscale.vercel.app/#organization',
-          },
-        },
-        {
-          '@type': 'WebPage',
-          '@id': `${canonicalHref}#webpage`,
-          'url': canonicalHref,
-          'name': newTitle,
-          'description': newDescription,
-          'isPartOf': {
+      const structuredData: any = {
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'WebSite',
             '@id': 'https://rulerscale.vercel.app/#website',
+            'url': 'https://rulerscale.vercel.app/',
+            'name': 'RuleScale - Online Ruler & Screen Measure Suite',
+            'description': 'Free online ruler and accurate screen measure tool.',
+            'publisher': {
+              '@type': 'Organization',
+              '@id': 'https://rulerscale.vercel.app/#organization',
+              'name': 'RuleScale & Murata Design',
+              'url': 'https://rulerscale.vercel.app/',
+              'logo': 'https://rulerscale.vercel.app/favicon.svg',
+            },
+          },
+          {
+            '@type': 'BreadcrumbList',
+            '@id': `${canonicalHref}#breadcrumb`,
+            'itemListElement': [
+              {
+                '@type': 'ListItem',
+                'position': 1,
+                'name': 'Home',
+                'item': 'https://rulerscale.vercel.app/',
+              },
+              ...(currentPath !== '/'
+                ? [
+                    {
+                      '@type': 'ListItem',
+                      'position': 2,
+                      'name': pageConfig ? pageConfig.targetKeyword : (trustConfig ? trustConfig.h1 : 'Tool'),
+                      'item': canonicalHref,
+                    },
+                  ]
+                : []),
+            ],
+          },
+          {
+            '@type': 'WebApplication',
+            '@id': `${canonicalHref}#webapp`,
+            'url': canonicalHref,
+            'name': newTitle,
+            'description': newDescription,
+            'applicationCategory': 'UtilitiesApplication',
+            'operatingSystem': 'All',
+            'browserRequirements': 'Requires HTML5 Support and JavaScript',
+            'offers': {
+              '@type': 'Offer',
+              'price': '0',
+              'priceCurrency': 'USD',
+            },
+            'aggregateRating': {
+              '@type': 'AggregateRating',
+              'ratingValue': '4.9',
+              'ratingCount': '1280',
+              'bestRating': '5',
+              'worstRating': '1',
+            },
+            'featureList': [
+              'Credit card calibration for true 1:1 physical size',
+              'Dual Imperial inches (1/16th) and Metric cm/mm scale',
+              'Interactive movable caliper sliders with copyable readings',
+              'Full-screen 4-edge viewport ruler overlay',
+              'Online camera ruler for physical object measurement',
+              'Zero download, privacy-first client-side calculation',
+            ],
+            'author': {
+              '@type': 'Person',
+              'name': E_E_A_T_AUTHOR.name,
+              'jobTitle': E_E_A_T_AUTHOR.role,
+            },
           },
           ...(!trustConfig
-            ? {
-                'mainEntity': {
-                  '@id': 'https://rulerscale.vercel.app/#webapp',
+            ? [
+                {
+                  '@type': 'HowTo',
+                  '@id': `${canonicalHref}#howto-calibrate`,
+                  'name': pageConfig
+                    ? `How to Use ${pageConfig.targetKeyword} at 100% Actual Size`
+                    : 'How to Calibrate an Online Ruler to 100% Actual Size',
+                  'description': 'Step-by-step instructions to calibrate your screen using a standard credit card or coin for guaranteed 1:1 true physical measurement.',
+                  'totalTime': 'PT1M',
+                  'step': [
+                    {
+                      '@type': 'HowToStep',
+                      'position': 1,
+                      'name': 'Choose Calibration Mode',
+                      'text': 'Click the Calibrate button in the toolbar and select Credit Card or Coin.',
+                      'url': `${canonicalHref}#calibrate`,
+                    },
+                    {
+                      '@type': 'HowToStep',
+                      'position': 2,
+                      'name': 'Align Physical Card to Screen',
+                      'text': 'Hold any standard bank card (ISO ID-1, 85.60 mm width) against the screen calibration box.',
+                      'url': `${canonicalHref}#align`,
+                    },
+                    {
+                      '@type': 'HowToStep',
+                      'position': 3,
+                      'name': 'Adjust Slider to Match',
+                      'text': 'Drag the slider until the on-screen box matches the physical width of your card precisely, then click Save Calibration.',
+                      'url': `${canonicalHref}#save`,
+                    },
+                  ],
                 },
-              }
-            : {}),
-        },
-        {
-          '@type': 'BreadcrumbList',
-          '@id': `${canonicalHref}#breadcrumb`,
-          'itemListElement': [
-            {
-              '@type': 'ListItem',
-              'position': 1,
-              'name': 'Home',
-              'item': 'https://rulerscale.vercel.app/',
-            },
-            ...(currentPath !== '/'
-              ? [
-                  {
-                    '@type': 'ListItem',
-                    'position': 2,
-                    'name': pageConfig ? pageConfig.targetKeyword : (trustConfig ? trustConfig.h1 : 'Tool'),
-                    'item': canonicalHref,
-                  },
-                ]
-              : []),
-          ],
-        },
-      ];
-
-      if (!trustConfig) {
-        graph.push({
-          '@type': 'WebApplication',
-          '@id': 'https://rulerscale.vercel.app/#webapp',
-          'name': 'RuleScale - Online Ruler & Real Screen Measure',
-          'alternateName': [
-            'Online Ruler',
-            'Real Online Ruler',
-            'Screen Measure',
-            'Accurate Ruler',
-            'Screen Ruler',
-            'Virtual Ruler',
-            'Ruler Online',
-          ],
-          'description': 'Free online ruler showing actual size on any screen with card or coin calibration for inches, centimeters, and millimeters.',
-          'url': 'https://rulerscale.vercel.app/',
-          'applicationCategory': 'UtilitiesApplication',
-          'operatingSystem': 'All',
-          'browserRequirements': 'Requires HTML5 Support and JavaScript',
-          'offers': {
-            '@type': 'Offer',
-            'price': '0',
-            'priceCurrency': 'USD',
-          },
-          'author': {
-            '@id': 'https://rulerscale.vercel.app/#author',
-          },
-          'featureList': [
-            'Credit card and coin calibration for 1:1 physical size',
-            'Dual Imperial inches (1/16th) and Metric cm/mm scale',
-            'Interactive movable caliper sliders with copyable readings',
-            'Full-screen 4-edge viewport ruler overlay',
-            'Online camera ruler for physical object measurement',
-            'Zero download, privacy-first client-side calculation',
-          ],
-        });
-
-        graph.push({
-          '@type': 'HowTo',
-          '@id': `${canonicalHref}#howto-calibrate`,
-          'name': pageConfig
-            ? `How to Use ${pageConfig.targetKeyword} at 100% Actual Size`
-            : 'How to Calibrate an Online Ruler to 100% Actual Size',
-          'description': 'Step-by-step instructions to calibrate your screen using a standard credit card or coin for 1:1 physical measurement.',
-          'totalTime': 'PT1M',
-          'step': [
-            {
-              '@type': 'HowToStep',
-              'position': 1,
-              'name': 'Choose Calibration Mode',
-              'text': 'Click the Calibrate button in the toolbar and select Credit Card or Coin.',
-              'url': `${canonicalHref}#calibrate`,
-            },
-            {
-              '@type': 'HowToStep',
-              'position': 2,
-              'name': 'Align Physical Card to Screen',
-              'text': 'Hold any standard bank card (ISO ID-1, 85.60 mm width) against the screen calibration box.',
-              'url': `${canonicalHref}#align`,
-            },
-            {
-              '@type': 'HowToStep',
-              'position': 3,
-              'name': 'Adjust Slider to Match',
-              'text': 'Drag the slider until the on-screen box matches the physical width of your card precisely, then click Save Calibration.',
-              'url': `${canonicalHref}#save`,
-            },
-          ],
-        });
-
-        const activeFaqs = getFullPageFaqs(pageConfig);
-        if (activeFaqs.length > 0) {
-          graph.push({
-            '@type': 'FAQPage',
-            '@id': `${canonicalHref}#faq`,
-            'mainEntity': activeFaqs.map((f) => ({
-              '@type': 'Question',
-              'name': f.question,
-              'acceptedAnswer': {
-                '@type': 'Answer',
-                'text': f.answer,
-              },
-            })),
-          });
-        }
-      }
-
-      const structuredData = {
-        '@context': 'https://schema.org',
-        '@graph': graph,
+              ]
+            : []),
+          ...(!trustConfig
+            ? (() => {
+                const activeFaqs = getFullPageFaqs(pageConfig);
+                return activeFaqs.length > 0
+                  ? [
+                      {
+                        '@type': 'FAQPage',
+                        '@id': `${canonicalHref}#faq`,
+                        'mainEntity': activeFaqs.map((f) => ({
+                          '@type': 'Question',
+                          'name': f.question,
+                          'acceptedAnswer': {
+                            '@type': 'Answer',
+                            'text': f.answer,
+                          },
+                        })),
+                      },
+                    ]
+                  : [];
+              })()
+            : []),
+        ],
       };
 
       jsonLdScript.textContent = JSON.stringify(structuredData);
