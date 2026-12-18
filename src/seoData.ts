@@ -49,7 +49,7 @@ export const DEFAULT_TOOL_FAQS: FaqItem[] = [
   },
   {
     question: 'Is it safe to place physical items on my smartphone or laptop screen?',
-    answer: 'Avoid placing hard, sharp, heavy or abrasive objects directly on a phone or laptop display. Hold the object alongside the screen or use a physical ruler instead; follow the device manufacturer's care guidance.'
+    answer: 'Avoid placing hard, sharp, heavy or abrasive objects directly on a phone or laptop display. Hold the object alongside the screen or use a physical ruler instead; follow the device manufacturer\'s care guidance.'
   }
 ];
 
