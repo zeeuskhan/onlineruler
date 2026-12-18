@@ -33,11 +33,11 @@ export const DEFAULT_TOOL_FAQS: FaqItem[] = [
   },
   {
     question: 'What is a screen measure tool and how do I use it?',
-    answer: 'A screen measure tool is an interactive digital measuring instrument designed to measure physical items placed directly on your display or measure digital graphics in pixels. You simply place an object (like a key, screw, credit card, or jewelry) gently against your screen and slide the interactive calipers (Marker A and Marker B) to capture the exact length, width, or thickness.'
+    answer: 'A screen measurement tool can help compare digital dimensions in pixels or estimate physical lengths against a calibrated on-screen scale. Use light contact only if your device manufacturer permits placing objects on the display, and verify important measurements with a physical ruler.'
   },
   {
     question: 'What makes this an accurate ruler compared to standard web rulers?',
-    answer: 'Most web rulers assume a fixed 96 DPI, which is often inaccurate on modern high-density screens like MacBook Retina displays (227-254 PPI) or 4K monitors. Our accurate ruler includes dynamic PPI calibration, pre-configured hardware profiles (MacBook, iPad, iPhone, Dell, Samsung), and millimeter subdivision zooming to guarantee 1:1 physical accuracy.'
+    answer: 'Screen pixel density and operating-system scaling vary by device. RuleScale provides manual and reference-based calibration to help match the displayed scale; verify it against a physical ruler because calibration and display settings can introduce error.'
   },
   {
     question: 'Can I use this internet ruler without downloading or installing any software?',
@@ -49,7 +49,7 @@ export const DEFAULT_TOOL_FAQS: FaqItem[] = [
   },
   {
     question: 'Is it safe to place physical items on my smartphone or laptop screen?',
-    answer: 'Yes, modern glass screens on smartphones, tablets, and laptops are protected by hardened scratch-resistant glass (such as Gorilla Glass). Simply place small items gently on the flat surface without pressing down hard, or hold the item parallel to the screen markings.'
+    answer: 'Avoid placing hard, sharp, heavy or abrasive objects directly on a phone or laptop display. Hold the object alongside the screen or use a physical ruler instead; follow the device manufacturer's care guidance.'
   }
 ];
 
@@ -60,7 +60,7 @@ export const EXTENDED_FEATURE_FAQS: FaqItem[] = [
   },
   {
     question: 'Can I transform my screen into a ruler?',
-    answer: 'Yes. Any glass screen can function as a high-precision physical measuring scale. RuleScale uses calibrated pixels-per-inch (PPI) rendering so on-screen markings match real-world physical centimeters, millimeters, and inches. You can lay small items directly on the glass surface or align items with the edge markings.'
+    answer: 'A display can show a physical-unit ruler after calibration. Match the on-screen reference to a known physical length, then check the result with a ruler. Accuracy depends on calibration, zoom and display scaling. You can lay small items directly on the glass surface or align items with the edge markings.'
   },
   {
     question: 'Is there a virtual ruler that is accurate when properly calibrated?',
