@@ -97,18 +97,15 @@ export const EXTENDED_FEATURE_FAQS: FaqItem[] = [
 ];
 
 export function getFullPageFaqs(config?: PageSeoConfig): FaqItem[] {
+  // Keep FAQ content specific to each landing page instead of repeating the
+  // same extended FAQ block across every URL.
   const baseFaqs = config?.faqs && config.faqs.length > 0
     ? config.faqs
     : DEFAULT_TOOL_FAQS;
 
-  const existingQuestions = new Set(baseFaqs.map(f => f.question.toLowerCase().trim()));
-  const extraFaqs = EXTENDED_FEATURE_FAQS.filter(
-    ef => !existingQuestions.has(ef.question.toLowerCase().trim())
-  );
-
   const intentFaqs = config ? (SEARCH_INTENT_FAQS[config.slug] || []) : [];
-  const seen = new Set([...baseFaqs, ...extraFaqs].map(f => f.question.toLowerCase().trim()));
-  return [...baseFaqs, ...extraFaqs, ...intentFaqs.filter(f => !seen.has(f.question.toLowerCase().trim()))];
+  const seen = new Set(baseFaqs.map(f => f.question.toLowerCase().trim()));
+  return [...baseFaqs, ...intentFaqs.filter(f => !seen.has(f.question.toLowerCase().trim()))];
 }
 
 export const E_E_A_T_AUTHOR = {
