@@ -407,7 +407,7 @@ for (const route of routes) {
         'priceCurrency': 'USD'
       },
       'featureList': [
-        'Card calibration for true 1:1 physical size',
+        'Card calibration to help match physical size',
         'Dual Imperial inches and Metric cm/mm scale',
         'Interactive caliper sliders with copyable measurements',
         'Full-screen ruler overlay with crosshairs',
@@ -417,7 +417,7 @@ for (const route of routes) {
     {
       '@type': 'HowTo',
       '@id': `${canonicalUrl}#howto`,
-      'name': `How to Use ${route.keyword} with 100% Accuracy`,
+      'name': `How to Use ${route.keyword} after screen calibration`,
       'description': `Calibrate and measure physical items or screen elements using ${route.keyword}.`,
       'totalTime': 'PT1M',
       'step': [
@@ -530,10 +530,10 @@ for (const route of routes) {
       <div style="font-family: system-ui, -apple-system, sans-serif; padding: 2rem; max-width: 800px; margin: 0 auto; color: #222; line-height: 1.6;">
         <h1>${route.h1}</h1>
         <p>${route.desc}</p>
-        <h2>How to Measure at 100% Actual Size</h2>
+        <h2>How to Measure with a Calibrated Screen</h2>
         <ol>
           <li>Open this page on your computer monitor, laptop, tablet, or phone.</li>
-          <li>Calibrate your display using a standard bank card (85.60 mm) or coin to match your hardware DPI.</li>
+          <li>Calibrate your display using a standard bank card (85.60 mm) or coin to adjust the displayed scale. Verify it against a physical ruler.</li>
           <li>Gently place your physical object on screen and read precise dimensions or slide the interactive calipers.</li>
         </ol>
         ${faqHtml}
@@ -548,14 +548,33 @@ for (const route of routes) {
           <li><a href="/camera-ruler">Camera Ruler (Measure with webcam/phone)</a></li>
           <li><a href="/screen-ruler">Screen Ruler (Pixels & Calipers)</a></li>
         </ul>
-        <p><em>Privacy Guarantee: 100% client-side execution with zero data tracking.</em></p>
+        <p><em>Measurements are calculated in your browser.</em></p>
       </div>
     </noscript>`;
 
   pageHtml = pageHtml.replace(/<noscript>[\s\S]*?<\/noscript>/i, noscriptHtml);
 
+  // Serve useful route content in the initial HTML, before the client app mounts.
+  // React replaces this fallback with the interactive tool on startup.
+  pageHtml = pageHtml.replace(/<noscript>([\s\S]*?)<\/noscript>/i, '')
+    .replace('<div id="root"></div>', '<div id="root">' + noscriptHtml.replace(/<\/?noscript>/g, '') + '</div>');
   fs.writeFileSync(path.join(routeDir, 'index.html'), pageHtml);
   console.log(`✓ Generated prerendered static route: ${route.path}/index.html`);
 }
 
 console.log('Static route generation complete. All reloads will return HTTP 200 OK with dedicated metadata.');
+
+// Provide a crawlable, useful homepage before JavaScript loads. The same
+// information is available in the interactive app after React mounts.
+const homeFallback = `<main style="max-width:800px;margin:0 auto;padding:24px;font-family:system-ui;line-height:1.6">
+<h1>Online Ruler — Screen Measurement Tool</h1>
+<p>RuleScale is a free online ruler for centimeters, millimeters and inches. Calibrate the display against a physical reference before measuring.</p>
+<h2>How to use the screen ruler</h2>
+<ol><li>Open the ruler on your phone, tablet or computer.</li><li>Use the calibration control and align the guide with a standard bank card or another known reference.</li><li>Check the scale with a physical ruler, then align your object with the zero mark or use the movable calipers.</li></ol>
+<p>Screen size and browser zoom can affect the scale. Recheck calibration when you change displays or zoom. For precision work, use a suitable physical measuring instrument.</p>
+<h2>Measurement tools</h2>
+<ul><li><a href="/online-ruler-cm">Online ruler in centimeters</a></li><li><a href="/online-ruler-mm">Online ruler in millimeters</a></li><li><a href="/online-ruler-inches">Online ruler in inches</a></li><li><a href="/ruler-overlay">Full-screen ruler overlay</a></li><li><a href="/camera-ruler">Camera ruler</a></li></ul>
+</main>`;
+const homeHtml = templateHtml.replace(/<noscript>[\s\S]*?<\/noscript>/i, '')
+  .replace('<div id="root"></div>', '<div id="root">' + homeFallback + '</div>');
+fs.writeFileSync(templatePath, homeHtml);
