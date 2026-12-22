@@ -425,7 +425,7 @@ for (const route of routes) {
           '@type': 'HowToStep',
           'position': 1,
           'name': 'Calibrate Display PPI',
-          'text': 'Align a standard debit/credit card (85.60 mm) to the calibration box to set 100% true physical size.',
+          'text': 'Align a standard debit/credit card (85.60 mm) to the calibration box to adjust the displayed scale, then verify it with a physical ruler.',
           'url': `${canonicalUrl}#calibrate`
         },
         {
@@ -485,7 +485,7 @@ for (const route of routes) {
     },
     {
       q: 'Why is a calibrated screen ruler better than an uncalibrated ruler online?',
-      a: 'Standard uncalibrated web rulers blindly assume 96 DPI, which is rarely correct for modern displays. For instance, a MacBook Retina screen has roughly 227 PPI, so an uncalibrated ruler would appear less than half its real size. Calibration guarantees that 1 physical inch equals exactly 1 inch on your screen.'
+      a: 'Standard uncalibrated web rulers blindly assume 96 DPI, which is rarely correct for modern displays. For instance, a MacBook Retina screen has roughly 227 PPI, so an uncalibrated ruler would appear less than half its real size. Calibration helps match the scale, but verify it with a physical ruler.'
     }
   ];
 
@@ -494,11 +494,13 @@ for (const route of routes) {
     ...commonFaqs.filter(cf => !(route.faqs || []).some(rf => rf.q.toLowerCase() === cf.q.toLowerCase()))
   ];
 
-  if (fullRouteFaqs.length > 0) {
+  // Mark up only FAQs included in the route's initial HTML.
+  const visibleRouteFaqs = route.faqs || [];
+  if (visibleRouteFaqs.length > 0) {
     graphElements.push({
       '@type': 'FAQPage',
       '@id': `${canonicalUrl}#faq`,
-      'mainEntity': fullRouteFaqs.map(f => ({
+      'mainEntity': visibleRouteFaqs.map(f => ({
         '@type': 'Question',
         'name': f.q,
         'acceptedAnswer': {
